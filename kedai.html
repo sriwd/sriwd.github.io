@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CINDO • Kedai Cindo (cindo.eth)</title>
+<meta name="claude:search" content="Situs Kedai Cindo, kedai kopi dan angkringan Nusantara dengan identitas ENS cindo.eth. Pengunjung memilih menu dari kartu yang berganti warna saat disorot, lalu checkout, membayar, melacak status pesanan, dan menerima struk. Tampilan gelap dengan nuansa neon, mirip dashboard menu kafe.">
+<style>
+:root{
+  --bg:#f4f5fb;--card:#fff;--line:#dfe2ee;--txt:#161826;--mut:#5d637a;--price:#b26a00;
+  --hl1:92%;--hl2:88%;--tl:38%;--glow:.28;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c0e16;--card:#161923;--line:#262a38;--txt:#f4f5fb;--mut:#9aa0b6;--price:#fbbf24;
+  --hl1:15%;--hl2:19%;--tl:74%;--glow:.38}}
+:root[data-theme="dark"]{
+  --bg:#0c0e16;--card:#161923;--line:#262a38;--txt:#f4f5fb;--mut:#9aa0b6;--price:#fbbf24;
+  --hl1:15%;--hl2:19%;--tl:74%;--glow:.38}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;padding-bottom:110px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-weight:800;letter-spacing:.14em;display:flex;gap:10px;align-items:center}
+.logo b{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff}
+.status{font-size:13px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut)}
+.status i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#94a3b8;margin-right:6px}
+.status.on i{background:#22c55e;box-shadow:0 0 8px #22c55e}
+.hero{padding:44px 0 30px}
+.hero h1{font-size:clamp(32px,6vw,58px);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em}
+.hero h1 span{background:linear-gradient(90deg,#f59e0b,#ec4899,#8b5cf6,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:620px;color:var(--mut);font-size:17px;margin:0 0 22px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:700;padding:12px 20px;border-radius:14px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#8b5cf6,#ec4899)}
+.btn.alt{background:var(--card);color:var(--txt);border:1px solid var(--line)}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:30px 0 10px}
+.info div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.info small{color:var(--mut);display:block}
+.info strong{font-size:18px}
+h2{font-size:28px;margin:44px 0 6px}
+.sub{color:var(--mut);margin:0 0 18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tab{font:inherit;cursor:pointer;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-weight:600}
+.tab.act{background:var(--txt);color:var(--bg);border-color:var(--txt)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{--h:260;position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;transition:transform .25s,border-color .25s,box-shadow .25s,background .25s;outline:none}
+.card:hover,.card:focus-within{transform:translateY(-6px);
+  border-color:hsl(var(--h) 85% 62%);
+  box-shadow:0 0 0 1px hsl(var(--h) 85% 62%/.55),0 12px 42px hsl(var(--h) 85% 55%/var(--glow));
+  background:linear-gradient(160deg,hsl(var(--h) 55% var(--hl1)),hsl(calc(var(--h) + 45) 50% var(--hl2)))}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.ico{font-size:26px;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:var(--bg);transition:background .25s}
+.tag{font-size:12px;font-weight:700;padding:5px 12px;border-radius:99px;border:1px solid var(--line);color:var(--mut);transition:all .25s}
+.card:hover .tag,.card:focus-within .tag{color:hsl(var(--h) 90% var(--tl));border-color:hsl(var(--h) 80% 55%/.7);background:hsl(var(--h) 80% 50%/.18)}
+.card:hover .ico,.card:focus-within .ico{background:hsl(var(--h) 80% 50%/.25)}
+.card h3{margin:0 0 8px;font-size:21px;line-height:1.25;transition:color .25s}
+.card:hover h3,.card:focus-within h3{color:hsl(var(--h) 90% var(--tl))}
+.card p{margin:0 0 18px;color:var(--mut);font-size:14.5px;flex:1}
+.bot{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--line);padding-top:14px}
+.price{font-weight:800;font-size:20px;color:var(--price)}
+.price small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+.add{font:inherit;cursor:pointer;font-weight:700;color:var(--txt);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 16px}
+.add:hover,.add:focus-visible{background:hsl(var(--h) 80% 55%);color:#fff;border-color:transparent}
+.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.road div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;transition:all .25s}
+.road div:hover{border-color:hsl(var(--h,200) 80% 60%);transform:translateY(-4px)}
+.road small{color:var(--mut);font-weight:700;letter-spacing:.08em}
+footer{margin-top:50px;padding:26px 0;border-top:1px solid var(--line);color:var(--mut);font-size:14px;text-align:center}
+.cart{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);display:none;z-index:20}
+.cart.show{display:block}
+.cart .in{max-width:1100px;margin:0 auto;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cart .list{font-size:13px;color:var(--mut);flex:1;min-width:180px}
+.cart .tot{font-weight:800;font-size:18px}
+.toast{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--txt);color:var(--bg);padding:8px 16px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:30}
+.toast.show{opacity:1}
+[hidden]{display:none!important}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:40;padding:16px}
+.mod{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:22px;padding:22px;width:100%;max-width:460px;max-height:88vh;overflow:auto}
+.mod h3{margin:0 0 10px}
+.mod label{display:block;font-size:13px;color:var(--mut);margin:10px 0 0}
+.mod input,.mod select{display:block;width:100%;margin-top:4px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--txt);font:inherit}
+.mut{color:var(--mut);font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.sum div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:14px}
+.sum .tt{border-top:1px solid var(--line);margin-top:4px;padding-top:8px;font-size:16px}
+.acc{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:12px;margin:8px 0;font-weight:700}
+.qr{width:200px;max-width:100%;border-radius:12px;background:#fff}
+.tl{list-style:none;margin:14px 0;padding:0 0 0 22px;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:6px 0 10px 10px;color:var(--mut)}
+.tl li::before{content:"";position:absolute;left:-30px;top:9px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--line)}
+.tl li.done{color:var(--txt)}.tl li.done::before{background:#22c55e;border-color:#22c55e}
+.tl li.cur{color:var(--txt);font-weight:700}.tl li.cur::before{border-color:#f59e0b;box-shadow:0 0 10px #f59e0b}
+.tl small{display:block;font-weight:400;color:var(--mut)}
+.rc{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;margin:0}
+.li{display:block;width:100%;text-align:left;font:inherit;color:var(--txt);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:8px;cursor:pointer}
+.li small{display:block;color:var(--mut)}
+.ko{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;font-size:14px}
+.ko .btn{margin-top:8px;padding:8px 14px}
+.qty{display:flex;align-items:center;gap:10px}
+.qty b{min-width:22px;text-align:center;font-size:18px}
+.qty .add{padding:8px 16px;font-size:18px;line-height:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><b>C</b><span>CINDO</span></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="tab" id="myo">🧾 Pesanan Saya</button><div class="status" id="status"><i></i><span>Memuat…</span></div></div>
+  </header>
+
+  <section class="hero">
+    <h1>Kedai Cindo <span>(KC)</span><br>kopi, angkringan &amp; Web3</h1>
+    <p>Nikmati kopi racikan, nasi bakar, dan sajian khas Nusantara. Arahkan kursor ke kartu menu dan lihat warnanya berganti. Pesan cepat lewat WhatsApp.</p>
+    <div class="btns">
+      <a class="btn" href="#menu">Jelajahi Menu KC</a>
+      <button class="btn alt" id="ens">Salin ENS: cindo.eth</button>
+    </div>
+    <div class="info">
+      <div><small>Jam Operasional</small><strong>Setiap hari 16.00–24.00 WIB</strong></div>
+      <div><small>Identitas ENS</small><strong>cindo.eth</strong></div>
+      <div><small>Metode Bayar</small><strong>Tunai, Transfer &amp; QRIS</strong></div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <h2>Menu Pilihan Kedai Cindo</h2>
+    <p class="sub">Geser kursor ke setiap kartu, warnanya akan berganti. Tekan Tambah untuk memasukkan ke pesanan.</p>
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section>
+    <h2>Masa Depan Kripto &amp; ENS</h2>
+    <p class="sub">Kehangatan kedai fisik dengan arsitektur Web3 yang terus berkembang.</p>
+    <div class="road" id="road"></div>
+  </section>
+
+  <footer>© 2026 CINDO • Kedai Cindo (KC) · cindo.eth · Telegram @warvida<br><br><button class="tab" id="kasirbtn">Panel Kasir</button></footer>
+</div>
+
+<div class="cart" id="cart"><div class="in">
+  <div class="list" id="clist"></div>
+  <div class="tot" id="ctot"></div>
+  
+  <button class="btn alt" id="cclear">Kosongkan</button>
+  <button class="btn" id="cgo">Checkout</button>
+</div></div>
+<div class="ov" id="ov" hidden><div class="mod" id="mod"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const WA="628999587888";
+const MENU=[
+ {n:"Kopi Susu Cindo (KC)",d:"Racikan espresso khas Kedai Cindo dengan gula aren dan susu creamy.",p:12000,c:"Kopi & Hangat",t:"Signature KC",i:"☕"},
+ {n:"Kopi Jos Arang",d:"Kopi hitam tubruk hangat dengan sensasi celupan arang membara.",p:6000,c:"Kopi & Hangat",t:"Klasik",i:"🔥"},
+ {n:"Wedang Uwuh Rempah",d:"Seduhan jahe, secang, serai, dan rempah Nusantara penghangat malam.",p:8000,c:"Kopi & Hangat",t:"Herbal",i:"🌿"},
+ {n:"Es Kopi Gula Aren KC",d:"Kesegaran kopi susu dingin dengan karamel gula aren asli.",p:14000,c:"Minuman Segar",t:"Best Seller",i:"🧋"},
+ {n:"Es Teh Manis Melati",d:"Teh tubruk melati dingin menyegarkan, teman setia nongkrong di KC.",p:5000,c:"Minuman Segar",t:"Favorit",i:"🍵"},
+ {n:"Es Jeruk Peras Segar",d:"Perasan jeruk segar tanpa pemanis buatan.",p:7000,c:"Minuman Segar",t:"Segar",i:"🍊"},
+ {n:"Nasi Bakar Ayam Kemangi",d:"Nasi gurih berbumbu dibakar daun pisang dengan suwiran ayam kemangi.",p:10000,c:"Makanan & Nasi",t:"Hangat",i:"🍙"},
+ {n:"Nasi Kucing Sambal Teri",d:"Porsi pas angkringan dengan sambal teri pedas gurih.",p:5000,c:"Makanan & Nasi",t:"Hemat",i:"🍚"},
+ {n:"Magelangan Spesial KC",d:"Perpaduan nasi goreng dan mie nyemek gurih khas Kedai Cindo.",p:16000,c:"Makanan & Nasi",t:"Mengenyangkan",i:"🍜"},
+ {n:"Sate Usus & Kulit Bacem",d:"Tusukan bumbu bacem manis gurih dibakar di atas bara arang.",p:4000,c:"Sate & Camilan",t:"Angkringan",i:"🍢"},
+ {n:"Sate Telur Puyuh Kecap",d:"Telur puyuh empuk dimasak perlahan dengan kecap rempah.",p:4000,c:"Sate & Camilan",t:"Gurih",i:"🥚"},
+ {n:"Tempe Mendoan Hangat",d:"Gorengan mendoan renyah lembut disajikan dengan sambal kecap rawit.",p:5000,c:"Sate & Camilan",t:"Camilan",i:"🍘"}
+];
+const ROAD=[["FASE 01 • ENS","Identitas tunggal cindo.eth","Alamat resmi Kedai Cindo untuk transaksi dan verifikasi digital."],
+["FASE 02 • BAYAR","Transisi QRIS ke kripto","Kini tunai &amp; QRIS, nanti ETH, Polygon, dan TON."],
+["FASE 03 • LOYALTY","Poin &amp; voucher on-chain","Poin kunjungan dan voucher minuman tercatat transparan."],
+["FASE 04 • KOMUNITAS","Ruang nongkrong Web3","Titik temu kreator, pengembang, dan pegiat kripto lokal."]];
+const rp=n=>"Rp "+n.toLocaleString("id-ID");
+const cats=["Semua",...new Set(MENU.map(m=>m.c))];
+let cat="Semua",cart={};
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/&/g,"&amp;");
+
+const stepper=k=>cart[k]?`<div class="qty"><button class="add" data-k="${k}" data-d="-1" aria-label="Kurangi">−</button><b>${cart[k]}</b><button class="add" data-k="${k}" data-d="1" aria-label="Tambah">+</button></div>`:`<button class="add" data-k="${k}" data-d="1">+ Tambah</button>`;
+function render(){
+  $("tabs").innerHTML=cats.map(c=>`<button class="tab ${c===cat?"act":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  $("grid").innerHTML=MENU.map((m,k)=>({m,k})).filter(o=>cat==="Semua"||o.m.c===cat).map(({m,k})=>
+   `<article class="card" tabindex="0" style="--h:${(k*47+200)%360}">
+     <div class="top"><span class="ico">${m.i}</span><span class="tag">${esc(m.t)}</span></div>
+     <h3>${esc(m.n)}</h3><p>${esc(m.d)}</p>
+     <div class="bot"><div class="price">${rp(m.p)}<small>${esc(m.c)}</small></div>
+     <div class="ctl" data-k="${k}">${stepper(k)}</div></div></article>`).join("");
+}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){cat=b.dataset.c.replace(/&amp;/g,"&");render()}});
+$("grid").addEventListener("mouseover",e=>{
+  const c=e.target.closest(".card");
+  if(c&&c!==window._last){window._last=c;c.style.setProperty("--h",Math.floor(Math.random()*360))}
+});
+$("grid").addEventListener("mouseleave",()=>{window._last=null});
+$("grid").addEventListener("click",e=>{const b=e.target.closest(".add");if(b){const k=b.dataset.k,d=+b.dataset.d;cart[k]=Math.max(0,(cart[k]||0)+d);if(!cart[k])delete cart[k];upd();if(d>0)toast(MENU[k].n+" ditambahkan")}});
+$("cclear").onclick=()=>{cart={};upd()};
+
+
+function upd(){
+  document.querySelectorAll(".ctl").forEach(c=>{c.innerHTML=stepper(c.dataset.k)});
+  const ks=Object.keys(cart);let tot=0;
+  const lines=ks.map(k=>{const m=MENU[k],q=cart[k];tot+=m.p*q;return q+"x "+m.n});
+  $("cart").classList.toggle("show",ks.length>0);
+  $("clist").textContent=lines.join(", ");
+  $("ctot").textContent=rp(tot);
+}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),1400)}
+
+$("ens").onclick=async()=>{
+  try{await navigator.clipboard.writeText("cindo.eth");toast("cindo.eth disalin")}
+  catch(e){toast("Salin manual: cindo.eth")}
+};
+
+function status(){
+  const h=+new Intl.DateTimeFormat("en-GB",{hour:"2-digit",hour12:false,timeZone:"Asia/Jakarta"}).format(new Date())%24;
+  const on=h>=16;
+  const s=$("status");s.classList.toggle("on",on);
+  s.querySelector("span").textContent=on?"BUKA • sampai 24.00 WIB":"TUTUP • buka 16.00 WIB";
+}
+$("road").innerHTML=ROAD.map((r,i)=>`<div style="--h:${i*80+30}"><small>${r[0]}</small><h3 style="margin:6px 0">${r[1]}</h3><span style="color:var(--mut);font-size:14px">${r[2]}</span></div>`).join("");
+render();status();setInterval(status,60000);
+
+/* ===== Alur pesanan: checkout > bayar > proses > antar > struk > selesai ===== */
+const CFG={bank:"BCA",rek:"0000000000",an:"Kedai Cindo",qris:""}; // ISI DENGAN DATA ASLI (qris = URL gambar QRIS)
+const KEY="kc_orders";let mem=[],viewFn=null;
+const loadO=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return mem}};
+const saveO=a=>{mem=a;try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
+const TYPES={antar:"Diantar ke alamat",ambil:"Ambil di kedai",makan:"Makan di tempat"};
+const stepsOf=o=>["Dipesan","Dibayar","Diproses",{antar:"Diantar",ambil:"Siap diambil",makan:"Disajikan"}[o.type],"Selesai"];
+const X=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=t=>new Date(t).toLocaleString("id-ID",{timeZone:"Asia/Jakarta",hour12:false,day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
+const getO=id=>loadO().find(o=>o.id===id);
+function upO(id,fn){const a=loadO(),o=a.find(x=>x.id===id);if(o){fn(o);saveO(a)}}
+const show=(html,fn)=>{viewFn=fn||null;$("mod").innerHTML=html;$("ov").hidden=false};
+const closeM=()=>{$("ov").hidden=true;viewFn=null};
+const itemsTxt=o=>o.items.map(i=>i.q+"x "+i.n+" = "+rp(i.p*i.q));
+const waOrder=o=>"https://wa.me/"+WA+"?text="+encodeURIComponent("Pesanan baru "+o.id+"\nNama: "+o.name+"\nHP: "+o.hp+"\nCara terima: "+TYPES[o.type]+(o.addr?"\nAlamat: "+o.addr:"")+"\n"+itemsTxt(o).join("\n")+"\nTotal: "+rp(o.total)+"\nBayar: "+o.pay+(o.note?"\nCatatan: "+o.note:""));
+const rcptTxt=o=>["KEDAI CINDO (KC) • cindo.eth","Struk "+o.id,fmt(o.ts)+" WIB","Nama: "+o.name,"Cara terima: "+TYPES[o.type],"------------",...itemsTxt(o),"------------","TOTAL: "+rp(o.total),"Bayar: "+o.pay+(o.s>=1?" (LUNAS)":" (BELUM)"),"Status: "+stepsOf(o)[o.s],"Terima kasih!"].join("\n");
+const copy=async t=>{try{await navigator.clipboard.writeText(t);toast("Disalin")}catch(e){toast("Gagal menyalin")}};
+
+function formView(){
+  const ks=Object.keys(cart);if(!ks.length)return;
+  const tot=ks.reduce((s,k)=>s+MENU[k].p*cart[k],0);
+  show(`<h3>Checkout</h3><div class="sum">${ks.map(k=>`<div><span>${cart[k]}x ${esc(MENU[k].n)}</span><b>${rp(MENU[k].p*cart[k])}</b></div>`).join("")}<div class="tt"><span>Total</span><b>${rp(tot)}</b></div></div>
+  <label>Nama<input id="f_name" autocomplete="name"></label>
+  <label>No. WhatsApp<input id="f_hp" inputmode="tel" placeholder="08xxxxxxxxxx"></label>
+  <label>Cara terima<select id="f_type"><option value="antar">Diantar ke alamat</option><option value="ambil">Ambil di kedai</option><option value="makan">Makan di tempat</option></select></label>
+  <label id="l_addr">Alamat / patokan<input id="f_addr"></label>
+  <label>Catatan<input id="f_note" placeholder="mis. gula dikurangi"></label>
+  <label>Pembayaran<select id="f_pay"><option>Tunai</option><option>Transfer</option><option>QRIS</option></select></label>
+  <div class="row"><button class="btn alt" data-a="close">Batal</button><button class="btn" data-a="create">Buat Pesanan</button></div>`);
+}
+function createO(){
+  const v=i=>$(i).value.trim(),type=v("f_type");
+  if(!v("f_name")||!v("f_hp"))return toast("Isi nama dan nomor WhatsApp");
+  if(type==="antar"&&!v("f_addr"))return toast("Isi alamat pengantaran");
+  const items=Object.keys(cart).map(k=>({n:MENU[k].n,q:cart[k],p:MENU[k].p}));
+  const o={id:"KC-"+Date.now().toString(36).slice(-5).toUpperCase(),ts:Date.now(),name:v("f_name"),hp:v("f_hp"),type,addr:v("f_addr"),note:v("f_note"),pay:v("f_pay"),items,total:items.reduce((s,i)=>s+i.p*i.q,0),s:0,claimed:false,log:[[0,Date.now()]]};
+  const a=loadO();a.push(o);saveO(a);cart={};upd();payView(o.id);
+}
+function payView(id){
+  const o=getO(id);if(!o)return closeM();
+  const box=o.pay==="Tunai"?`<p>Bayar <b>tunai</b> ke kasir saat pesanan ${o.type==="antar"?"tiba":o.type==="ambil"?"diambil":"disajikan"}. Kasir akan menandai pesanan sebagai Dibayar.</p>`
+   :o.pay==="Transfer"?`<p>Transfer <b>${rp(o.total)}</b> ke:</p><div class="acc">${X(CFG.bank)} ${X(CFG.rek)}<br>a.n. ${X(CFG.an)}</div><button class="btn alt" data-a="cprek">Salin no. rekening</button>`
+   :`<p>Scan QRIS, nominal <b>${rp(o.total)}</b>:</p>${CFG.qris?`<img class="qr" src="${X(CFG.qris)}" alt="QRIS">`:`<div class="acc">Gambar QRIS belum dipasang</div>`}`;
+  show(`<h3>Pembayaran ${o.id}</h3>${box}<div class="row">${o.pay!=="Tunai"&&!o.claimed?`<button class="btn" data-a="claim" data-id="${id}">Saya sudah bayar</button>`:""}<button class="btn alt" data-a="track" data-id="${id}">Lihat status</button></div>`);
+}
+function trackView(id){
+  const o=getO(id);if(!o)return closeM();
+  const st=stepsOf(o),lg=i=>o.log.find(l=>l[0]===i);
+  show(`<h3>Pesanan ${o.id}</h3><p class="mut">${X(o.name)} • ${TYPES[o.type]} • ${o.pay} • ${rp(o.total)}</p>
+  <ol class="tl">${st.map((s,i)=>`<li class="${i<o.s||o.s===4?"done":i===o.s?"cur":""}">${s}${lg(i)?`<small>${fmt(lg(i)[1])}</small>`:""}</li>`).join("")}</ol>
+  <p>${o.s>=1?"✅ Lunas":o.claimed?"⏳ Menunggu verifikasi kasir":"💳 Belum dibayar"}${o.s===4?" • Pesanan selesai, terima kasih!":""}</p>
+  <div class="row">${o.s===0&&!o.claimed?`<button class="btn" data-a="pay" data-id="${id}">Cara bayar</button>`:""}${o.s>=1?`<button class="btn" data-a="rcpt" data-id="${id}">Lihat struk</button>`:""}<a class="btn alt" target="_blank" rel="noopener" href="${waOrder(o)}">Kirim ke WhatsApp kedai</a><button class="btn alt" data-a="close">Tutup</button></div>`,()=>trackView(id));
+}
+function rcptView(id){
+  const o=getO(id);if(!o)return closeM();
+  show(`<h3>Tanda Terima</h3><pre class="rc">${X(rcptTxt(o))}</pre><div class="row"><button class="btn" data-a="crc" data-id="${id}">Salin struk</button><a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(rcptTxt(o))}">Kirim struk</a><button class="btn alt" data-a="track" data-id="${id}">Kembali</button></div>`);
+}
+function myView(){
+  const a=loadO().slice().reverse();
+  show(`<h3>Pesanan Saya</h3>${a.length?a.map(o=>`<button class="li" data-a="track" data-id="${o.id}"><b>${o.id}</b> • ${rp(o.total)}<small>${stepsOf(o)[o.s]} • ${fmt(o.ts)}</small></button>`).join(""):'<p class="mut">Belum ada pesanan.</p>'}<div class="row"><button class="btn alt" data-a="close">Tutup</button></div>`,myView);
+}
+function kasirView(){
+  const a=loadO().slice().reverse();
+  show(`<h3>Panel Kasir</h3><p class="mut">Mode demo: data hanya ada di perangkat ini.</p>${a.length?a.map(o=>{const st=stepsOf(o);return `<div class="ko"><b>${o.id}</b> • ${X(o.name)} • ${X(o.hp)}<br>${itemsTxt(o).map(t=>X(t)).join("<br>")}<br><small>${TYPES[o.type]}${o.addr?": "+X(o.addr):""}${o.note?" • Catatan: "+X(o.note):""}</small><br><b>${rp(o.total)}</b> • ${o.pay} • <i>${st[o.s]}</i>${o.claimed&&o.s===0?" ⚠️ klaim sudah bayar":""}${o.s<4?`<br><button class="btn" data-a="adv" data-id="${o.id}">${o.s===0?"Konfirmasi pembayaran":"→ "+st[o.s+1]}</button>`:""}</div>`}).join(""):'<p class="mut">Belum ada pesanan.</p>'}<div class="row"><button class="btn alt" data-a="close">Tutup</button></div>`,kasirView);
+}
+$("mod").addEventListener("click",e=>{
+  const b=e.target.closest("[data-a]");if(!b)return;
+  const a=b.dataset.a,id=b.dataset.id;
+  if(a==="close")closeM();
+  else if(a==="create")createO();
+  else if(a==="track")trackView(id);
+  else if(a==="pay")payView(id);
+  else if(a==="rcpt")rcptView(id);
+  else if(a==="claim"){upO(id,o=>{o.claimed=true});toast("Menunggu verifikasi kasir");trackView(id)}
+  else if(a==="adv"){upO(id,o=>{if(o.s<4){o.s++;o.log.push([o.s,Date.now()])}});kasirView()}
+  else if(a==="cprek")copy(CFG.rek);
+  else if(a==="crc")copy(rcptTxt(getO(id)));
+});
+$("mod").addEventListener("change",e=>{if(e.target.id==="f_type")$("l_addr").hidden=e.target.value!=="antar"});
+$("ov").addEventListener("click",e=>{if(e.target===$("ov"))closeM()});
+$("cgo").onclick=formView;$("myo").onclick=myView;$("kasirbtn").onclick=kasirView;
+window.addEventListener("storage",()=>{if(!$("ov").hidden&&viewFn)viewFn()});
+</script>
+</body>
+</html>
