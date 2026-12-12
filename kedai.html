@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CINDO • Kedai Cindo (cindo.eth)</title>
-<meta name="claude:search" content="Situs Kedai Cindo, kedai kopi dan angkringan Nusantara dengan identitas ENS cindo.eth. Pengunjung memilih menu dari kartu yang berganti warna saat disorot, lalu checkout, membayar, melacak status pesanan, dan menerima struk. Tampilan gelap dengan nuansa neon, mirip dashboard menu kafe.">
+<meta name="claude:search" content="Situs Kedai Cindo, kedai kopi dan angkringan Nusantara dengan identitas ENS cindo.eth. Pengunjung memilih menu dari kartu yang berganti warna saat disorot, lalu checkout, membayar, melacak status pesanan, dan menerima struk, dengan papan antrean pelanggan dan papan kasir. Tampilan gelap dengan nuansa neon, mirip dashboard menu kafe.">
 <style>
 :root{
   --bg:#f4f5fb;--card:#fff;--line:#dfe2ee;--txt:#161826;--mut:#5d637a;--price:#b26a00;
@@ -72,7 +72,7 @@ footer{margin-top:50px;padding:26px 0;border-top:1px solid var(--line);color:var
 .cart .in{max-width:1100px;margin:0 auto;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .cart .list{font-size:13px;color:var(--mut);flex:1;min-width:180px}
 .cart .tot{font-weight:800;font-size:18px}
-.toast{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--txt);color:var(--bg);padding:8px 16px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:30}
+.toast{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--txt);color:var(--bg);padding:8px 16px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:50}
 .toast.show{opacity:1}
 [hidden]{display:none!important}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:40;padding:16px}
@@ -100,6 +100,25 @@ footer{margin-top:50px;padding:26px 0;border-top:1px solid var(--line);color:var
 .qty{display:flex;align-items:center;gap:10px}
 .qty b{min-width:22px;text-align:center;font-size:18px}
 .qty .add{padding:8px 16px;font-size:18px;line-height:1}
+.bd{position:fixed;inset:0;z-index:35;background:var(--bg);overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.bh h2{margin:0;font-size:clamp(22px,4vw,40px)}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:640px){.cols2{grid-template-columns:1fr}}
+.cols2 section,.kb section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.cols2 h3,.kb h3{margin:0 0 12px;font-size:clamp(18px,2.4vw,28px)}
+.pc{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 16px;margin-top:10px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font-size:clamp(20px,3.4vw,40px)}
+.pc b{letter-spacing:.04em}
+.pc span{color:var(--mut);font-size:.6em}
+.blink{border-color:#22c55e;animation:bl 1.2s ease-in-out infinite}
+@keyframes bl{50%{box-shadow:0 0 24px #22c55e;background:rgba(34,197,94,.18)}}
+@media (prefers-reduced-motion:reduce){.blink{animation:none}}
+.kb{display:grid;grid-template-columns:repeat(5,minmax(230px,1fr));gap:14px;overflow-x:auto;align-items:start}
+.kb h3 small{color:var(--mut)}
+.pin{max-width:320px;margin:15vh auto 0;text-align:center}
+.pin input{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);font:inherit;font-size:22px;text-align:center}
+.pin .row{justify-content:center}
+a.tab{text-decoration:none;display:inline-block}
 </style>
 </head>
 <body>
@@ -136,7 +155,7 @@ footer{margin-top:50px;padding:26px 0;border-top:1px solid var(--line);color:var
     <div class="road" id="road"></div>
   </section>
 
-  <footer>© 2026 CINDO • Kedai Cindo (KC) · cindo.eth · Telegram @warvida<br><br><button class="tab" id="kasirbtn">Panel Kasir</button></footer>
+  <footer>© 2026 CINDO • Kedai Cindo (KC) · cindo.eth · Telegram @warvida<br><br><button class="tab" id="kasirbtn">Panel Kasir</button> <a class="tab" href="#papan">Papan Antrean</a></footer>
 </div>
 
 <div class="cart" id="cart"><div class="in">
@@ -146,6 +165,7 @@ footer{margin-top:50px;padding:26px 0;border-top:1px solid var(--line);color:var
   <button class="btn alt" id="cclear">Kosongkan</button>
   <button class="btn" id="cgo">Checkout</button>
 </div></div>
+<div class="bd" id="bd" hidden></div>
 <div class="ov" id="ov" hidden><div class="mod" id="mod"></div></div>
 <div class="toast" id="toast"></div>
 
@@ -280,10 +300,6 @@ function myView(){
   const a=loadO().slice().reverse();
   show(`<h3>Pesanan Saya</h3>${a.length?a.map(o=>`<button class="li" data-a="track" data-id="${o.id}"><b>${o.id}</b> • ${rp(o.total)}<small>${stepsOf(o)[o.s]} • ${fmt(o.ts)}</small></button>`).join(""):'<p class="mut">Belum ada pesanan.</p>'}<div class="row"><button class="btn alt" data-a="close">Tutup</button></div>`,myView);
 }
-function kasirView(){
-  const a=loadO().slice().reverse();
-  show(`<h3>Panel Kasir</h3><p class="mut">Mode demo: data hanya ada di perangkat ini.</p>${a.length?a.map(o=>{const st=stepsOf(o);return `<div class="ko"><b>${o.id}</b> • ${X(o.name)} • ${X(o.hp)}<br>${itemsTxt(o).map(t=>X(t)).join("<br>")}<br><small>${TYPES[o.type]}${o.addr?": "+X(o.addr):""}${o.note?" • Catatan: "+X(o.note):""}</small><br><b>${rp(o.total)}</b> • ${o.pay} • <i>${st[o.s]}</i>${o.claimed&&o.s===0?" ⚠️ klaim sudah bayar":""}${o.s<4?`<br><button class="btn" data-a="adv" data-id="${o.id}">${o.s===0?"Konfirmasi pembayaran":"→ "+st[o.s+1]}</button>`:""}</div>`}).join(""):'<p class="mut">Belum ada pesanan.</p>'}<div class="row"><button class="btn alt" data-a="close">Tutup</button></div>`,kasirView);
-}
 $("mod").addEventListener("click",e=>{
   const b=e.target.closest("[data-a]");if(!b)return;
   const a=b.dataset.a,id=b.dataset.id;
@@ -293,14 +309,77 @@ $("mod").addEventListener("click",e=>{
   else if(a==="pay")payView(id);
   else if(a==="rcpt")rcptView(id);
   else if(a==="claim"){upO(id,o=>{o.claimed=true});toast("Menunggu verifikasi kasir");trackView(id)}
-  else if(a==="adv"){upO(id,o=>{if(o.s<4){o.s++;o.log.push([o.s,Date.now()])}});kasirView()}
   else if(a==="cprek")copy(CFG.rek);
   else if(a==="crc")copy(rcptTxt(getO(id)));
 });
 $("mod").addEventListener("change",e=>{if(e.target.id==="f_type")$("l_addr").hidden=e.target.value!=="antar"});
 $("ov").addEventListener("click",e=>{if(e.target===$("ov"))closeM()});
-$("cgo").onclick=formView;$("myo").onclick=myView;$("kasirbtn").onclick=kasirView;
+$("cgo").onclick=formView;$("myo").onclick=myView;$("kasirbtn").onclick=()=>{location.hash="kasir"};
 window.addEventListener("storage",()=>{if(!$("ov").hidden&&viewFn)viewFn()});
+/* ===== Papan antrean (#papan) dan papan kasir (#kasir) ===== */
+CFG.pin="1234"; // GANTI. Catatan: PIN di sisi browser hanya pagar demo, bukan keamanan sungguhan
+let bdMode=null,lastN=-1,lastReady=-1,sound=false,actx;
+const first=n=>X(String(n).trim().split(/\s+/)[0]||"");
+const authed=()=>{try{return sessionStorage.getItem("kc_pin")==="1"}catch(e){return window._ok===true}};
+function beep(f){
+  if(!sound)return;
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.value=.15;
+    o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.25)}catch(e){}
+}
+const sndBtn=()=>`<button class="tab" data-b="snd">${sound?"🔔 Suara aktif":"🔕 Aktifkan suara"}</button>`;
+function route(){
+  const m=location.hash.replace("#","");
+  bdMode=(m==="papan"||m==="kasir")?m:null;
+  $("bd").hidden=!bdMode;
+  document.body.style.overflow=bdMode?"hidden":"";
+  lastN=-1;lastReady=-1;
+  if(bdMode)drawBoard(true);
+}
+function drawBoard(force){
+  if(!bdMode)return;
+  const a=loadO();
+  if(bdMode==="papan")return drawPapan(a);
+  if(!authed()){if(force||!$("pin"))drawPin();return}
+  drawKasir(a);
+}
+function drawPin(){
+  $("bd").innerHTML=`<div class="pin"><h3>Panel Kasir</h3><p class="mut">Masukkan PIN</p><input id="pin" type="password" inputmode="numeric" autocomplete="off" aria-label="PIN"><div class="row"><button class="btn" data-b="pin">Masuk</button><button class="btn alt" data-b="exit">Batal</button></div></div>`;
+}
+function drawPapan(a){
+  const proc=a.filter(o=>o.s===1||o.s===2),rdy=a.filter(o=>o.s===3);
+  if(lastReady>=0&&rdy.length>lastReady)beep(988);
+  lastReady=rdy.length;
+  const card=(o,c)=>`<div class="pc ${c}"><b>${o.id}</b><span>${first(o.name)}</span></div>`;
+  const none='<p class="mut">Belum ada.</p>';
+  $("bd").innerHTML=`<div class="bh"><h2>Antrean Kedai Cindo</h2><div>${sndBtn()} <button class="tab" data-b="exit">Tutup</button></div></div>
+  <div class="cols2"><section><h3>🔥 Sedang diproses</h3>${proc.map(o=>card(o,"")).join("")||none}</section>
+  <section><h3>✅ Siap diambil / diantar</h3>${rdy.map(o=>card(o,"blink")).join("")||none}</section></div>`;
+}
+const COLS=[["Belum bayar",[0]],["Dibayar",[1]],["Diproses",[2]],["Siap / Diantar",[3]],["Selesai",[4]]];
+function drawKasir(a){
+  if(lastN>=0&&a.length>lastN)beep(660);
+  lastN=a.length;
+  const kc=o=>{const st=stepsOf(o);return `<div class="ko"><b>${o.id}</b> • ${X(o.name)}<br><small>${X(o.hp)} • ${TYPES[o.type]}${o.addr?": "+X(o.addr):""}</small><br>${itemsTxt(o).map(t=>X(t)).join("<br>")}${o.note?`<br><small>📝 ${X(o.note)}</small>`:""}<br><b>${rp(o.total)}</b> • ${o.pay}${o.claimed&&o.s===0?" ⚠️ klaim bayar":""}${o.s<4?`<br><button class="btn" data-b="adv" data-id="${o.id}">${o.s===0?"Konfirmasi bayar":"→ "+st[o.s+1]}</button>`:""}</div>`};
+  $("bd").innerHTML=`<div class="bh"><h2>Papan Kasir / Dapur</h2><div>${sndBtn()} <a class="tab" href="#papan">Papan pelanggan</a> <button class="tab" data-b="exit">Tutup</button></div></div>
+  <div class="kb">${COLS.map(([t,ss])=>{const l=a.filter(o=>ss.includes(o.s)).reverse().slice(0,ss[0]===4?8:99);return `<section><h3>${t} <small>${l.length}</small></h3>${l.map(kc).join("")||'<p class="mut">—</p>'}</section>`}).join("")}</div>`;
+}
+$("bd").addEventListener("click",e=>{
+  const b=e.target.closest("[data-b]");if(!b)return;
+  const a=b.dataset.b;
+  if(a==="exit")location.hash="";
+  else if(a==="snd"){sound=!sound;if(sound)beep(784);drawBoard(true)}
+  else if(a==="pin"){
+    if($("pin").value===CFG.pin){try{sessionStorage.setItem("kc_pin","1")}catch(x){window._ok=true}drawBoard(true)}
+    else toast("PIN salah");
+  }
+  else if(a==="adv"){upO(b.dataset.id,o=>{if(o.s<4){o.s++;o.log.push([o.s,Date.now()])}});drawBoard(true)}
+});
+$("bd").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="pin")e.target.closest(".pin").querySelector('[data-b="pin"]').click()});
+window.addEventListener("hashchange",route);
+window.addEventListener("storage",()=>drawBoard());
+setInterval(()=>{drawBoard();if(!$("ov").hidden&&viewFn)viewFn()},3000);
+route();
 </script>
 </body>
 </html>
