@@ -34,6 +34,8 @@
 
 Selamat datang di portal web resmi **Warvida** — *Kehidupan yang Bernilai · Startup Mesin Keuangan Masa Depan*.
 
+**Warvida** - *Waktu Angka Rendah, Volume Investasi Dibuat Aman*.
+
 Seluruh ekosistem ini dibangun di atas satu prinsip yang jernih: **persiapan perang adalah agar tetap damai atau mencari kemenangan.** Pasar keuangan global bergerak 24/7 tanpa mengenal lelah; karena itu ketenangan hidup dan kesejahteraan jangka panjang menuntut sistem yang disiplin, terukur, dan tangguh menghadapi gejolak.
 
 Portal `warvida.github.io` menghimpun arsitektur teknologi, pustaka pembelajaran, serta aplikasi web aktif yang dirancang untuk melahirkan, menjaga, dan menumbuhkan **kehidupan yang bernilai**—hidup yang **damai, sejahtera, dan bahagia**.
