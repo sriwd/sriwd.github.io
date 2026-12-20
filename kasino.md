@@ -137,3 +137,6 @@ hanya dengan tetap jernih, mengendalikan diri, dan tahu kapan harus menahan diri
 kau bisa di tengah kehidupan yang penuh lika-liku,
 menjaga 20 jutamu,
 dan menjaga hidupmu.
+
+Jika kandang memiliki odds tinggi 4.10 lalu memasukkan dan beberapa menit kemudian membalas
+Itu adalah permainan keseimbangan, yang akhirnya akan dimenangkan oleh odds kecil 1.70
