@@ -1,4 +1,4 @@
-# Ilustrasi peta jalan pertumbuhan modal yang berbunga 100% perbulan
+# Ilustrasi peta jalan pertumbuhan modal yang berbunga 100% perbulan, sementara dengan akun cent
 
 | Level | Ekuitas | Target | Total | Bulan | Minggu 1 | Minggu 2 | Minggu 3 | Minggu 4 | Minggu 5 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
