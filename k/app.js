@@ -1,5 +1,5 @@
 /**
- * KALENDER JAWA MULTI-TAHUN (2026 - 2027) - LOGIKA & INTERAKTIVITAS
+ * KALENDER JAWA MULTI-TAHUN (2026 - 2028) - LOGIKA & INTERAKTIVITAS
  * Vanilla JavaScript ES6+
  */
 
@@ -122,6 +122,20 @@ const NAMA_BULAN_JAWA = {
     'Bakda Mulud - Jumadilawal 1961 Dal',
     'Jumadilawal - Jumadilakhir 1961 Dal',
     'Jumadilakhir - Rejeb 1961 Dal'
+  ],
+  2028: [
+    'Ruwah - Pasa 1961 Dal',
+    'Pasa - Sawal 1961 Dal',
+    'Sawal - Sela 1961 Dal',
+    'Sela - Besar 1961 Dal',
+    'Besar 1961 - Sura 1962 Be',
+    'Sura - Sapar 1962 Be',
+    'Sapar - Mulud 1962 Be',
+    'Mulud - Bakda Mulud 1962 Be',
+    'Bakda Mulud - Jumadilawal 1962 Be',
+    'Jumadilawal - Jumadilakhir 1962 Be',
+    'Jumadilakhir - Rejeb 1962 Be',
+    'Rejeb - Ruwah 1962 Be'
   ]
 };
 
@@ -189,7 +203,14 @@ class CalendarApp {
       this.datasets[2027] = this.generateFallbackData(2027);
     }
 
-    // 3. Cek apakah ada data kustom pengguna di localStorage
+    // 3. Muat dataset 2028
+    if (window.KALENDER_2028_DATA && Array.isArray(window.KALENDER_2028_DATA)) {
+      this.datasets[2028] = window.KALENDER_2028_DATA;
+    } else {
+      this.datasets[2028] = this.generateFallbackData(2028);
+    }
+
+    // 4. Cek apakah ada data kustom pengguna di localStorage
     const customData = localStorage.getItem('kalender_custom_data');
     if (customData) {
       try {
